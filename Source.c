@@ -1,4 +1,4 @@
-#include <stdio.h>
+п»ї#include <stdio.h>
 #include <stdlib.h>
 #define _USE_MATH_DEFINES
 #include <math.h>
@@ -7,10 +7,10 @@
 #include <time.h>
 #include <stdbool.h>
 
-double* full_elements(double* ptr_array, int n); // заполнение массива
-double F1(double x); // функция из 8ой работы, зад. 2 по 4 варианту
-double* calc_elements(double* ptr_array, int size); // новый массив с элементами в квадрате
-int put_elements(double* ptr_array, int n); //вывод
+double* full_elements(double* ptr_array, int n); // Р·Р°РїРѕР»РЅРµРЅРёРµ РјР°СЃСЃРёРІР°
+double F1(double x); // С„СѓРЅРєС†РёСЏ РёР· 8РѕР№ СЂР°Р±РѕС‚С‹, Р·Р°Рґ. 2 РїРѕ 4 РІР°СЂРёР°РЅС‚Сѓ
+double* calc_elements(double* ptr_array, int size); // РЅРѕРІС‹Р№ РјР°СЃСЃРёРІ СЃ СЌР»РµРјРµРЅС‚Р°РјРё РІ РєРІР°РґСЂР°С‚Рµ
+int put_elements(double* ptr_array, int n); //РІС‹РІРѕРґ
 double* rand_full_elements(double* ptr_array, int n);
 int delete_k(double* ptr_arr, int size, int k);
 double* insert(double* ptr_arr, int* size);
@@ -20,7 +20,7 @@ int main()
 	setlocale(LC_ALL, "RUS");
 	double* ptr_array;
 	int size;
-	printf("Введите размер массива > ");
+	printf("Р’РІРµРґРёС‚Рµ СЂР°Р·РјРµСЂ РјР°СЃСЃРёРІР° > ");
 	scanf("%d", &size);
 
 	ptr_array = (double*)malloc(size * sizeof(double));
@@ -31,17 +31,17 @@ int main()
 	}
 
 	full_elements(ptr_array, size);
-	puts("Массив A:");
+	puts("РњР°СЃСЃРёРІ A:");
 	put_elements(ptr_array,size);
-	puts("\nМассив B (квадрат элементов первого массива):");
+	puts("\nРњР°СЃСЃРёРІ B (РєРІР°РґСЂР°С‚ СЌР»РµРјРµРЅС‚РѕРІ РїРµСЂРІРѕРіРѕ РјР°СЃСЃРёРІР°):");
 	put_elements(calc_elements(ptr_array, size), size);
 
 	rand_full_elements(ptr_array, size);
-	puts("\nМассив A со случайными элементами (от -1 до 1):");
+	puts("\nРњР°СЃСЃРёРІ A СЃРѕ СЃР»СѓС‡Р°Р№РЅС‹РјРё СЌР»РµРјРµРЅС‚Р°РјРё (РѕС‚ -1 РґРѕ 1):");
 	put_elements(ptr_array, size);
 
 	
-	puts("\nМассив со случайно вставленным значением -999 (от -1 до 1):");
+	puts("\nРњР°СЃСЃРёРІ СЃРѕ СЃР»СѓС‡Р°Р№РЅРѕ РІСЃС‚Р°РІР»РµРЅРЅС‹Рј Р·РЅР°С‡РµРЅРёРµРј -999 (РѕС‚ -1 РґРѕ 1):");
 	put_elements(insert(ptr_array, size), size+1);
 
 	free(ptr_array);
@@ -50,15 +50,15 @@ int main()
 
 double F1(double x)
 { /*
-  Принимает занчение и по функции возвращает рез-т
+  РџСЂРёРЅРёРјР°РµС‚ Р·Р°РЅС‡РµРЅРёРµ Рё РїРѕ С„СѓРЅРєС†РёРё РІРѕР·РІСЂР°С‰Р°РµС‚ СЂРµР·-С‚
   */
 	return (pow(2, x) - 2 * pow(x, 2) - 1);
 }
 
 double* full_elements(double* ptr_array, int n)
 {/*
- ptr_array - указатель на массив
- n - размер массива
+ ptr_array - СѓРєР°Р·Р°С‚РµР»СЊ РЅР° РјР°СЃСЃРёРІ
+ n - СЂР°Р·РјРµСЂ РјР°СЃСЃРёРІР°
  */
 	double a = 2.;
 	int i = 0;
@@ -69,13 +69,13 @@ double* full_elements(double* ptr_array, int n)
 		i++;
 	}
 	return ptr_array;
-} // заполнение массива
+} // Р·Р°РїРѕР»РЅРµРЅРёРµ РјР°СЃСЃРёРІР°
 
 double* calc_elements(double* ptr_array, int size)
 {/*
- ptr_array - указатель на массив
- n - размер массива
- возвращает указатель на новый массив с элементами первого массива в квадрате
+ ptr_array - СѓРєР°Р·Р°С‚РµР»СЊ РЅР° РјР°СЃСЃРёРІ
+ n - СЂР°Р·РјРµСЂ РјР°СЃСЃРёРІР°
+ РІРѕР·РІСЂР°С‰Р°РµС‚ СѓРєР°Р·Р°С‚РµР»СЊ РЅР° РЅРѕРІС‹Р№ РјР°СЃСЃРёРІ СЃ СЌР»РµРјРµРЅС‚Р°РјРё РїРµСЂРІРѕРіРѕ РјР°СЃСЃРёРІР° РІ РєРІР°РґСЂР°С‚Рµ
  */
 	double *ptr_array_y = (double*)realloc(ptr_array, size * sizeof(double));
 
@@ -94,56 +94,56 @@ double* calc_elements(double* ptr_array, int size)
 
 int put_elements(double* ptr_array, int n)
 {/*
- ptr_array - указатель на массив
- n - размер массива
+ ptr_array - СѓРєР°Р·Р°С‚РµР»СЊ РЅР° РјР°СЃСЃРёРІ
+ n - СЂР°Р·РјРµСЂ РјР°СЃСЃРёРІР°
  */
 	int i = 0;
 	while (i < n)
 	{
-		printf("Array[%d] = %.4f\n", i, (*ptr_array++)); // разадресация 
+		printf("Array[%d] = %.4f\n", i, (*ptr_array++)); // СЂР°Р·Р°РґСЂРµСЃР°С†РёСЏ 
 		i++;
 	}
 	return 1;
-}; // вывод массива
+}; // РІС‹РІРѕРґ РјР°СЃСЃРёРІР°
 
 double* rand_full_elements(double* ptr_array, int n)
 {/*
- ptr_array - указатель на массив
- n - размер массива
- возвращает указатель на массив, в котором элементы случайные от -1 до 1
+ ptr_array - СѓРєР°Р·Р°С‚РµР»СЊ РЅР° РјР°СЃСЃРёРІ
+ n - СЂР°Р·РјРµСЂ РјР°СЃСЃРёРІР°
+ РІРѕР·РІСЂР°С‰Р°РµС‚ СѓРєР°Р·Р°С‚РµР»СЊ РЅР° РјР°СЃСЃРёРІ, РІ РєРѕС‚РѕСЂРѕРј СЌР»РµРјРµРЅС‚С‹ СЃР»СѓС‡Р°Р№РЅС‹Рµ РѕС‚ -1 РґРѕ 1
  */
 	srand(time(NULL));
 
 
 	for (int i = 0; i < n; i++)
 	{
-		ptr_array[i] = ((double)rand() / RAND_MAX) * 2.0 - 1.0; // для получения от -1 до 1 чисел
+		ptr_array[i] = ((double)rand() / RAND_MAX) * 2.0 - 1.0; // РґР»СЏ РїРѕР»СѓС‡РµРЅРёСЏ РѕС‚ -1 РґРѕ 1 С‡РёСЃРµР»
 	}
 
 	return ptr_array;
 }
 
-int delete_k(double* ptr_arr, int size, int k) { // вариант 1 "Удаление элемента с заданным номером."
+int delete_k(double* ptr_arr, int size, int k) { // РІР°СЂРёР°РЅС‚ 1 "РЈРґР°Р»РµРЅРёРµ СЌР»РµРјРµРЅС‚Р° СЃ Р·Р°РґР°РЅРЅС‹Рј РЅРѕРјРµСЂРѕРј."
 
-	/* ptr_arr - адрес массива
+	/* ptr_arr - Р°РґСЂРµСЃ РјР°СЃСЃРёРІР°
 
-	   size - число элементов
+	   size - С‡РёСЃР»Рѕ СЌР»РµРјРµРЅС‚РѕРІ
 
-	   k - индекс удаляемого элемента  */
+	   k - РёРЅРґРµРєСЃ СѓРґР°Р»СЏРµРјРѕРіРѕ СЌР»РµРјРµРЅС‚Р°  */
 
 	int n = size - 1;
 
 	for (int i = k; i < (size - 1); i++) ptr_arr[i] = ptr_arr[i + 1];
 
-	return n;//возвращает число элементов массива
+	return n;//РІРѕР·РІСЂР°С‰Р°РµС‚ С‡РёСЃР»Рѕ СЌР»РµРјРµРЅС‚РѕРІ РјР°СЃСЃРёРІР°
 
 }
 
 double* insert(double* ptr_arr, int size) {
 	/*
-	ptr_arr - адрес массива
-	size - число элементов
-	Случайно вставляет -999 
+	ptr_arr - Р°РґСЂРµСЃ РјР°СЃСЃРёРІР°
+	size - С‡РёСЃР»Рѕ СЌР»РµРјРµРЅС‚РѕРІ
+	РЎР»СѓС‡Р°Р№РЅРѕ РІСЃС‚Р°РІР»СЏРµС‚ -999 
 	*/
 	int size_n = size + 1;
 	double* ptr_arr_n = (double*)realloc(ptr_arr, size_n * sizeof(double));
@@ -162,6 +162,6 @@ double* insert(double* ptr_arr, int size) {
 		}
 
 	}
-	// при размере массива <7 почему-то крашится (мб какие-то служебные данные перезаписываются). При использовании размера массива 7 и > - всё гуд.
+	// РїСЂРё СЂР°Р·РјРµСЂРµ РјР°СЃСЃРёРІР° <7 РїРѕС‡РµРјСѓ-С‚Рѕ РєСЂР°С€РёС‚СЃСЏ (РјР± РєР°РєРёРµ-С‚Рѕ СЃР»СѓР¶РµР±РЅС‹Рµ РґР°РЅРЅС‹Рµ РїРµСЂРµР·Р°РїРёСЃС‹РІР°СЋС‚СЃСЏ). РџСЂРё РёСЃРїРѕР»СЊР·РѕРІР°РЅРёРё СЂР°Р·РјРµСЂР° РјР°СЃСЃРёРІР° 7 Рё > - РІСЃС‘ РіСѓРґ.
 	return ptr_arr;
 }
